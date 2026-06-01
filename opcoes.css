@@ -1,0 +1,427 @@
+/* opcoes.css - versão estética: paleta suave, tipografia e efeitos modernos
+   Mantém o layout em grid e as classes existentes (.info-container, .info-btn)
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@400;600&display=swap');
+
+:root{
+    --bg-1: #f3faf6;   /* fundo claro verde água */
+    --bg-2: #eaf7f0;   /* segunda camada */
+    --card: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255,255,255,0.5);
+    --muted: #6b6b6b;
+    --accent-1: #c7e9d9; /* verde suave */
+    --accent-2: #f7e6e6; /* rosa pálido */
+    --accent-3: #fff3d9; /* amarelo pálido */
+    --accent-4: #dfe9ff; /* azul pálido */
+    --shadow: rgba(31, 41, 55, 0.08);
+}
+
+/* Corpo da página: fundo suave em gradiente */
+body{
+    background: linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    color: var(--muted);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+}
+
+.info-container {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 28px;
+    align-items: stretch;
+    justify-items: center;
+    max-width: 1200px;
+    margin: 36px auto 80px auto;
+    padding: 48px 28px;
+    box-sizing: border-box;
+    position: relative;
+}
+
+/* Cartões / botões estilizados (glassmorphism suave) */
+.info-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    width: 100%;
+    padding: 28px;
+    border-radius: 16px;
+    text-decoration: none;
+    color: #3f4a45;
+    font-size: 1.9rem;
+    font-family: 'Playfair Display', Georgia, serif;
+    text-transform: uppercase;
+    text-align: center;
+    transition: transform 260ms cubic-bezier(.2,.9,.2,1), box-shadow 260ms, background 260ms;
+    box-sizing: border-box;
+    background: linear-gradient(135deg, var(--card), rgba(255,255,255,0.55));
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 20px var(--shadow);
+    letter-spacing: 0.04em;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Acentos coloridos por tipo (usar pseudo-elementos) */
+.info-btn::before{
+    content: '';
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    filter: blur(22px);
+    opacity: 0.65;
+    transform: translate(-30%, -40%);
+    z-index: 0;
+}
+.info-btn > * { /* conteúdo dentro do botão fica acima do pseudo */
+    position: relative;
+    z-index: 1;
+}
+
+.info-btn.trailer::before { background: linear-gradient(135deg, var(--accent-4), rgba(142,168,255,0.4)); }
+.info-btn.historias::before { background: linear-gradient(135deg, var(--accent-1), rgba(178,232,201,0.45)); }
+.info-btn.descricao::before { background: linear-gradient(135deg, var(--accent-2), rgba(255,206,206,0.45)); }
+.info-btn.fototeca::before { background: linear-gradient(135deg, var(--accent-3), rgba(255,238,190,0.45)); }
+
+/* Posições em grid (mantendo a lógica original, com colunas mais elegantes) */
+.info-btn.trailer { grid-column: 1 / span 4; grid-row: 1; }
+.info-btn.historias { grid-column: 5 / span 4; grid-row: 1; }
+.info-btn.descricao { grid-column: 1 / span 6; grid-row: 2; }
+.info-btn.fototeca { grid-column: 7 / span 6; grid-row: 2; }
+
+/* Efeito de hover/focus com elevação e leve brilho */
+.info-btn:hover,
+.info-btn:focus {
+    transform: translateY(-10px) scale(1.01);
+    box-shadow: 0 18px 40px rgba(31,41,55,0.12);
+    color: #2f3a35;
+}
+
+.info-btn:active {
+    transform: translateY(-4px) scale(0.998);
+}
+
+/* Texto secundário dentro do cartão (se houver) */
+.info-btn small{
+    display:block;
+    font-size:0.8rem;
+    margin-top:8px;
+    color: #606c66;
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+/* Acessibilidade: foco visível */
+.info-btn:focus-visible{
+    outline: 3px solid rgba(70,120,100,0.12);
+    outline-offset: 6px;
+}
+
+/* Responsivo: empilha os cartões em telas pequenas */
+@media (max-width: 900px) {
+    .info-container {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 20px 18px;
+    }
+    .info-btn {
+        grid-column: auto !important;
+        grid-row: auto !important;
+        min-height: 160px;
+        font-size: 1.4rem;
+        border-radius: 12px;
+    }
+    .info-btn::before{ width:120px; height:120px; filter: blur(18px); transform: translate(-10%, -50%); }
+}
+
+/* Toques finais: pequenos utilitários */
+.muted-note { color: #8a8f8b; font-size:0.95rem; }
+
+
+/* opcoes.css - versão estética: paleta suave, tipografia e efeitos modernos
+   Mantém o layout em grid e as classes existentes (.info-container, .info-btn)
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@400;600&display=swap');
+
+:root{
+    --bg-1: #f3faf6;   /* fundo claro verde água */
+    --bg-2: #eaf7f0;   /* segunda camada */
+    --card: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255,255,255,0.5);
+    --muted: #6b6b6b;
+    --accent-1: #c7e9d9; /* verde suave */
+    --accent-2: #f7e6e6; /* rosa pálido */
+    --accent-3: #fff3d9; /* amarelo pálido */
+    --accent-4: #dfe9ff; /* azul pálido */
+    --shadow: rgba(31, 41, 55, 0.08);
+}
+
+/* Corpo da página: fundo suave em gradiente */
+body{
+    background: linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    color: var(--muted);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+}
+
+.info-container {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 28px;
+    align-items: stretch;
+    justify-items: center;
+    max-width: 1200px;
+    margin: 36px auto 80px auto;
+    padding: 48px 28px;
+    box-sizing: border-box;
+    position: relative;
+}
+
+/* Cartões / botões estilizados (glassmorphism suave) */
+.info-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    width: 100%;
+    padding: 28px;
+    border-radius: 16px;
+    text-decoration: none;
+    color: #3f4a45;
+    font-size: 1.9rem;
+    font-family: 'Playfair Display', Georgia, serif;
+    text-transform: uppercase;
+    text-align: center;
+    transition: transform 260ms cubic-bezier(.2,.9,.2,1), box-shadow 260ms, background 260ms;
+    box-sizing: border-box;
+    background: linear-gradient(135deg, var(--card), rgba(255,255,255,0.55));
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 20px var(--shadow);
+    letter-spacing: 0.04em;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Acentos coloridos por tipo (usar pseudo-elementos) */
+.info-btn::before{
+    content: '';
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    filter: blur(22px);
+    opacity: 0.65;
+    transform: translate(-30%, -40%);
+    z-index: 0;
+}
+.info-btn > * { /* conteúdo dentro do botão fica acima do pseudo */
+    position: relative;
+    z-index: 1;
+}
+
+.info-btn.trailer::before { background: linear-gradient(135deg, var(--accent-4), rgba(142,168,255,0.4)); }
+.info-btn.historias::before { background: linear-gradient(135deg, var(--accent-1), rgba(178,232,201,0.45)); }
+.info-btn.descricao::before { background: linear-gradient(135deg, var(--accent-2), rgba(255,206,206,0.45)); }
+.info-btn.fototeca::before { background: linear-gradient(135deg, var(--accent-3), rgba(255,238,190,0.45)); }
+
+/* Posições em grid (mantendo a lógica original, com colunas mais elegantes) */
+.info-btn.trailer { grid-column: 1 / span 4; grid-row: 1; }
+.info-btn.historias { grid-column: 5 / span 4; grid-row: 1; }
+.info-btn.descricao { grid-column: 1 / span 6; grid-row: 2; }
+.info-btn.fototeca { grid-column: 7 / span 6; grid-row: 2; }
+
+/* Efeito de hover/focus com elevação e leve brilho */
+.info-btn:hover,
+.info-btn:focus {
+    transform: translateY(-10px) scale(1.01);
+    box-shadow: 0 18px 40px rgba(31,41,55,0.12);
+    color: #2f3a35;
+}
+
+.info-btn:active {
+    transform: translateY(-4px) scale(0.998);
+}
+
+/* Texto secundário dentro do cartão (se houver) */
+.info-btn small{
+    display:block;
+    font-size:0.8rem;
+    margin-top:8px;
+    color: #606c66;
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+/* Acessibilidade: foco visível */
+.info-btn:focus-visible{
+    outline: 3px solid rgba(70,120,100,0.12);
+    outline-offset: 6px;
+}
+
+/* Responsivo: empilha os cartões em telas pequenas */
+@media (max-width: 900px) {
+    .info-container {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 20px 18px;
+    }
+    .info-btn {
+        grid-column: auto !important;
+        grid-row: auto !important;
+        min-height: 160px;
+        font-size: 1.4rem;
+        border-radius: 12px;
+    }
+    .info-btn::before{ width:120px; height:120px; filter: blur(18px); transform: translate(-10%, -50%); }
+}
+
+/* Toques finais: pequenos utilitários */
+.muted-note { color: #8a8f8b; font-size:0.95rem; }/* opcoes.css - versão estética: paleta suave, tipografia e efeitos modernos
+   Mantém o layout em grid e as classes existentes (.info-container, .info-btn)
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@400;600&display=swap');
+
+:root{
+    --bg-1: #f3faf6;   /* fundo claro verde água */
+    --bg-2: #eaf7f0;   /* segunda camada */
+    --card: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255,255,255,0.5);
+    --muted: #6b6b6b;
+    --accent-1: #c7e9d9; /* verde suave */
+    --accent-2: #f7e6e6; /* rosa pálido */
+    --accent-3: #fff3d9; /* amarelo pálido */
+    --accent-4: #dfe9ff; /* azul pálido */
+    --shadow: rgba(31, 41, 55, 0.08);
+}
+
+/* Corpo da página: fundo suave em gradiente */
+body{
+    background: linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    color: var(--muted);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+}
+
+.info-container {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 28px;
+    align-items: stretch;
+    justify-items: center;
+    max-width: 1200px;
+    margin: 36px auto 80px auto;
+    padding: 48px 28px;
+    box-sizing: border-box;
+    position: relative;
+}
+
+/* Cartões / botões estilizados (glassmorphism suave) */
+.info-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    width: 100%;
+    padding: 28px;
+    border-radius: 16px;
+    text-decoration: none;
+    color: #3f4a45;
+    font-size: 1.9rem;
+    font-family: 'Playfair Display', Georgia, serif;
+    text-transform: uppercase;
+    text-align: center;
+    transition: transform 260ms cubic-bezier(.2,.9,.2,1), box-shadow 260ms, background 260ms;
+    box-sizing: border-box;
+    background: linear-gradient(135deg, var(--card), rgba(255,255,255,0.55));
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 20px var(--shadow);
+    letter-spacing: 0.04em;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Acentos coloridos por tipo (usar pseudo-elementos) */
+.info-btn::before{
+    content: '';
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    filter: blur(22px);
+    opacity: 0.65;
+    transform: translate(-30%, -40%);
+    z-index: 0;
+}
+.info-btn > * { /* conteúdo dentro do botão fica acima do pseudo */
+    position: relative;
+    z-index: 1;
+}
+
+.info-btn.trailer::before { background: linear-gradient(135deg, var(--accent-4), rgba(142,168,255,0.4)); }
+.info-btn.historias::before { background: linear-gradient(135deg, var(--accent-1), rgba(178,232,201,0.45)); }
+.info-btn.descricao::before { background: linear-gradient(135deg, var(--accent-2), rgba(255,206,206,0.45)); }
+.info-btn.fototeca::before { background: linear-gradient(135deg, var(--accent-3), rgba(255,238,190,0.45)); }
+
+/* Posições em grid (mantendo a lógica original, com colunas mais elegantes) */
+.info-btn.trailer { grid-column: 1 / span 4; grid-row: 1; }
+.info-btn.historias { grid-column: 5 / span 4; grid-row: 1; }
+.info-btn.descricao { grid-column: 1 / span 6; grid-row: 2; }
+.info-btn.fototeca { grid-column: 7 / span 6; grid-row: 2; }
+
+/* Efeito de hover/focus com elevação e leve brilho */
+.info-btn:hover,
+.info-btn:focus {
+    transform: translateY(-10px) scale(1.01);
+    box-shadow: 0 18px 40px rgba(31,41,55,0.12);
+    color: #2f3a35;
+}
+
+.info-btn:active {
+    transform: translateY(-4px) scale(0.998);
+}
+
+/* Texto secundário dentro do cartão (se houver) */
+.info-btn small{
+    display:block;
+    font-size:0.8rem;
+    margin-top:8px;
+    color: #606c66;
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+/* Acessibilidade: foco visível */
+.info-btn:focus-visible{
+    outline: 3px solid rgba(70,120,100,0.12);
+    outline-offset: 6px;
+}
+
+/* Responsivo: empilha os cartões em telas pequenas */
+@media (max-width: 900px) {
+    .info-container {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 20px 18px;
+    }
+    .info-btn {
+        grid-column: auto !important;
+        grid-row: auto !important;
+        min-height: 160px;
+        font-size: 1.4rem;
+        border-radius: 12px;
+    }
+    .info-btn::before{ width:120px; height:120px; filter: blur(18px); transform: translate(-10%, -50%); }
+}
+
+/* Toques finais: pequenos utilitários */
+.muted-note { color: #8a8f8b; font-size:0.95rem; }
